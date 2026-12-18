@@ -23,17 +23,14 @@
 -- Δομή πίνακα για τον πίνακα `admin`
 --
 
+-- NOTE: no admin account is seeded. Create one through the application's signup
+-- page so the password is hashed (password_hash) and never committed to the repo.
+-- `password` holds a hash, so it is wide enough for bcrypt/argon2 (60-255 chars).
 CREATE TABLE `admin` (
   `name` varchar(30) NOT NULL,
-  `password` varchar(10) NOT NULL
+  `password` varchar(255) NOT NULL,
+  PRIMARY KEY (`name`)
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
-
---
--- Άδειασμα δεδομένων του πίνακα `admin`
---
-
-INSERT INTO `admin` (`name`, `password`) VALUES
-('admin', 'pass123');
 
 -- --------------------------------------------------------
 
